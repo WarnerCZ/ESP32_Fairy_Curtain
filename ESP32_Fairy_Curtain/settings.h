@@ -56,7 +56,7 @@ namespace Settings {
     uint16_t forecastShowS;       // forecast shown this long
     // Screens
     uint8_t  screenMode;          // Station::Mode, remembered over restarts
-    uint8_t  rotateMask;          // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif, 5 sun
+    uint8_t  rotateMask;          // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif, 5 sun, 6 moon
     uint16_t rotateS;
     bool     rotateRadarDry;
     uint8_t  autoPlane;           // auto mode: 0 at once, 1 now and then, 2 never
@@ -85,6 +85,9 @@ namespace Settings {
     bool     sunCurve;             // show the Sun trajectory
     bool     sunHorizon;           // show the horizon line
     bool     sunBackground;        // show blue bottom rows
+    bool     moonHorizon;          // show the horizon line
+    bool     moonStars;            // show a few stars
+    bool     moonFullDisc;         // show the full disc; false = illuminated phase only
   };
 
   /// Load from flash (defaults when empty or from another layout).

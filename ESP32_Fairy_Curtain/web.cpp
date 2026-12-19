@@ -228,6 +228,7 @@ void handleMode() {
   else if (!strcmp(m, "ROTATE"))   Station::setMode(Station::Mode::Rotate);
   else if (!strcmp(m, "MOTIF"))    Station::setMode(Station::Mode::Motif);
   else if (!strcmp(m, "SUN"))      Station::setMode(Station::Mode::Sun);
+  else if (!strcmp(m, "MOON"))     Station::setMode(Station::Mode::Moon);
   else { sendError("unknown mode"); return; }
   s_srv.send(200, "application/json", "{\"ok\":true}");
 }

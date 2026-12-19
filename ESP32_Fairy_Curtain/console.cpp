@@ -15,7 +15,7 @@ namespace {
 
 void printHelp() {
   DEBUG_PRINTLN(F("---------------- Commands ----------------"));
-  DEBUG_PRINTLN(F(" m       screen mode: AUTO/CLOCK/PLANE/RADAR/FORECAST/ROTATE/MOTIF/SUN"));
+  DEBUG_PRINTLN(F(" m       screen mode: AUTO/CLOCK/PLANE/RADAR/FORECAST/ROTATE/MOTIF/SUN/MOON"));
   DEBUG_PRINTLN(F(" r       download radar now"));
   DEBUG_PRINTLN(F(" t       test picture on the curtain (15 s)"));
   DEBUG_PRINTLN(F(" c       reconnect the curtain (Bluetooth)"));

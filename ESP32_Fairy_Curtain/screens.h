@@ -37,6 +37,9 @@ namespace Screens {
   /// Sunrise/sunset arc, moving Sun, horizon and blue lower background.
   void sun(Frame& f, const struct tm* local, const Settings::Values& cfg);
 
+  /// Moon phase for the current date, with optional horizon and stars.
+  void moon(Frame& f, const struct tm* local, const Settings::Values& cfg);
+
   /// WiFi set-up access point is open ("AP" + WiFi sign).
   void setupAp(Frame& f);
 

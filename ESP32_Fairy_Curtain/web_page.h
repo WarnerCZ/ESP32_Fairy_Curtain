@@ -69,7 +69,7 @@ footer{max-width:760px;margin:0 auto;padding:8px 16px 28px;text-align:center;col
  <div class="card"><h2>Na závěsu</h2><canvas id="pv" width="220" height="220"></canvas><p class="mut" id="pvt" style="text-align:center"></p></div>
  <div class="card"><h2>Právě teď</h2><div class="kv" id="st"></div></div>
  <div class="card"><h2>Obrazovka</h2>
-  <div class="seg" id="modes"><button data-m="AUTO">Automaticky</button><button data-m="ROTATE">Střídání</button><button data-m="CLOCK">Hodiny</button><button data-m="PLANE">Letadlo</button><button data-m="RADAR">Radar</button><button data-m="FORECAST">Předpověď</button><button data-m="MOTIF">Motiv</button><button data-m="SUN">Slunce</button></div>
+  <div class="seg" id="modes"><button data-m="AUTO">Automaticky</button><button data-m="ROTATE">Střídání</button><button data-m="CLOCK">Hodiny</button><button data-m="PLANE">Letadlo</button><button data-m="RADAR">Radar</button><button data-m="FORECAST">Předpověď</button><button data-m="MOTIF">Motiv</button><button data-m="SUN">Slunce</button><button data-m="MOON">Měsíc</button></div>
   <p class="mut">Automaticky: hodiny a občas předpověď, při dešti v okruhu radar, letadlo podle nastavení. Střídání: vybrané obrazovky dokola. Volba se pamatuje i po restartu. Nastavení je v záložce Displej.</p></div>
 </section>
 
@@ -196,12 +196,18 @@ footer{max-width:760px;margin:0 auto;padding:8px 16px 28px;text-align:center;col
   <div class="row"><label>Letadlo<small>přeskočí se, když žádné neletí</small></label><input type="checkbox" data-k="rotPlane"></div>
   <div class="row"><label>Motiv<small>vybraný vánoční nebo vlastní motiv</small></label><input type="checkbox" data-k="rotMotif"></div>
   <div class="row"><label>Slunce</label><input type="checkbox" data-k="rotSun"></div>
+  <div class="row"><label>Měsíc</label><input type="checkbox" data-k="rotMoon"></div>
   <div class="row"><label>Interval<small>sekundy na obrazovku, aspoň 10 – jeden obrázek se nahrává asi 3,5 s</small></label><input type="number" min="10" max="3600" data-k="rotS"></div>
  </div>
  <div class="card"><h2>Slunce</h2>
   <div class="row"><label>Zobrazit křivku</label><input type="checkbox" data-k="sunCurve"></div>
   <div class="row"><label>Zobrazit horizont</label><input type="checkbox" data-k="sunHorizon"></div>
   <div class="row"><label>Zobrazit pozadí</label><input type="checkbox" data-k="sunBackground"></div>
+ </div>
+ <div class="card"><h2>Fáze měsíce</h2>
+  <div class="row"><label>Zobrazit horizont</label><input type="checkbox" data-k="moonHorizon"></div>
+  <div class="row"><label>Zobrazit hvězdy</label><input type="checkbox" data-k="moonStars"></div>
+  <div class="row"><label>Zobrazení Měsíce</label><select data-k="moonFullDisc" data-type="bool"><option value="true">Celý měsíc a jeho osvětlená fáze</option><option value="false">Pouze osvětlená fáze</option></select></div>
  </div>
  <div class="card"><h2>Jas</h2>
   <div class="row"><label>Ve dne <small id="bdv"></small></label><input type="range" min="1" max="100" data-k="brightDay" oninput="bdv.textContent=this.value+' %'"></div>
@@ -264,6 +270,7 @@ const EN={'Tato deska nemá přídavnou paměť (PSRAM), na radar jí nestačí 
 'Občas: zobrazit na':'Now and then: show for','Občas: pauza mezi':'Now and then: pause','Jinak hodiny a předpověď (nastavení v záložce Hodiny a počasí), při dešti v okruhu radar.':'Otherwise the clock and the forecast (settings on the Clock & weather tab), the radar when it rains nearby.',
 'Střídání obrazovek':'Screen rotation','Radar i bez deště':'Radar also without rain','jinak se bez srážek v okruhu přeskočí':'otherwise skipped when it does not rain nearby','přeskočí se, když žádné neletí':'skipped when there is none',
  'Zobrazit křivku':'Show the curve','Zobrazit horizont':'Show the horizon','Zobrazit pozadí':'Show the background',
+ 'Fáze měsíce':'Moon phases','Zobrazit hvězdy':'Show stars','Zobrazení Měsíce':'Moon display','Celý měsíc a jeho osvětlená fáze':'Full moon and illuminated phase','Pouze osvětlená fáze':'Illuminated phase only','Měsíc':'Moon',
 'sekundy na obrazovku':'seconds per screen','Jas':'Brightness','Ve dne':'Day','V noci':'At night','Noční režim':'Night mode','Kdy je noc':'When is night','podle času':'by time','od západu do východu slunce':'sunset to sunrise','Od':'From','Do':'To',
 'ztlumit':'dim','vypnout závěs':'curtain off','V noci jen hodiny':'Clock only at night','bez letadel a radaru':'no aircraft and radar',
 'Zařízení':'Device','tato stránka':'this page','Název v síti':'Host name','adresa':'address','.local, po restartu':'.local, after a restart','Časové pásmo':'Time zone','Vlastní (POSIX TZ)':'Custom (POSIX TZ)',

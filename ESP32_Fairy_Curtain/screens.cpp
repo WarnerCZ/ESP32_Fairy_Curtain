@@ -329,6 +329,62 @@ void sun(Frame& f, const struct tm* local, const Settings::Values& cfg) {
   sun(f, (float)cx, (float)cy, 1.8f, true);
 }
 
+void moon(Frame& f, const struct tm* local, const Settings::Values& cfg) {
+  f.clear();
+
+  if (cfg.moonHorizon)
+    for (int x = 0; x < CURTAIN_W; x++) f.set(x, 16, PX_CYAN);
+
+  if (cfg.moonStars) {
+    static const int8_t STARS[][2] = {
+      {2, 3}, {6, 7}, {14, 3}, {17, 8}, {4, 12}, {16, 13},
+      {8, 2}, {12, 5}, {19, 11}, {1, 14}, {15, 7}
+    };
+    for (const int8_t* p : STARS) f.set(p[0], p[1], PX_YELLOW);
+  }
+
+  if (!local) return;
+
+  int y = local->tm_year + 1900;
+  int m = local->tm_mon + 1;
+  const int d = local->tm_mday;
+  int hour = local->tm_hour;
+  int minute = local->tm_min;
+
+  int yy = y;
+  int mm = m;
+  if (mm <= 2) { yy--; mm += 12; }
+  const int A = yy / 100;
+  const int B = 2 - A + A / 4;
+  const double jd = (double)((int)(365.25 * (yy + 4716)) +
+                              (int)(30.6001 * (mm + 1)) + d + B - 1524) +
+                    (hour * 60.0 + minute) / 1440.0 - 0.5;
+
+  const double synodic = 29.53058867;
+  double phase = fmod((jd - 2451550.1) / synodic, 1.0);
+  if (phase < 0) phase += 1.0;
+
+  const float cx = 10.0f, cy = 9.0f, r = 5.8f;
+
+  if (cfg.moonFullDisc)
+    disc(f, cx, cy, r, PX_CYAN);
+
+  for (int py = (int)(cy - r - 1); py <= (int)(cy + r + 1); py++)
+    for (int px = (int)(cx - r - 1); px <= (int)(cx + r + 1); px++) {
+      const float dx = px + 0.5f - cx, dy = py + 0.5f - cy;
+      if (dx * dx + dy * dy > r * r) continue;
+
+      bool lit = false;
+      if (phase <= 0.5f)
+        lit = dx >= r - 2.0f * r * (float)phase;
+      else
+        lit = dx <= r - 2.0f * r * ((float)phase - 0.5f);
+
+      if (lit) f.set(px, py, PX_WHITE);
+      else if (!cfg.moonFullDisc) f.set(px, py, PX_OFF);
+    }
+}
+
 void setupAp(Frame& f) {
   f.clear();
   wifiIcon(f, PX_BLUE);

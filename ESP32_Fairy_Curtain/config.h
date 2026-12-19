@@ -156,7 +156,7 @@
 #define DEFAULT_VIEW_HALF_DEG   30
 #define DEFAULT_VIEW_RANGE_KM   5
 #define DEFAULT_SCREEN_MODE     0                // 0 auto, see Station::Mode
-#define DEFAULT_ROTATE_MASK     0x0F             // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif
+#define DEFAULT_ROTATE_MASK     0x0F             // bits 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif
 #define DEFAULT_ROTATE_S        30               // rotation: seconds per screen (an upload takes ~3.5 s)
 #define DEFAULT_ROTATE_RADAR_DRY false
 #define DEFAULT_AUTO_PLANE      0                // auto: 0 at once, 1 now and then, 2 never

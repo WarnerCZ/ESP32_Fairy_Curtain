@@ -28,10 +28,12 @@ namespace Station {
   ///            (unless rotateRadarDry)
   /// Clock … Forecast – one fixed screen
   /// Motif    – Christmas / own motif (one chosen, or all in turn)
+  /// Sun      – sunrise/sunset arc and current Sun position
+  /// Moon     – current moon phase
   /// The mode is saved in the settings and survives a restart (numbers are
   /// stored – only append new modes).
-  enum class Mode : uint8_t { Auto, Clock, Plane, Radar, Forecast, Rotate, Motif, Sun };
-  constexpr uint8_t MODE_COUNT = 8;
+  enum class Mode : uint8_t { Auto, Clock, Plane, Radar, Forecast, Rotate, Motif, Sun, Moon };
+  constexpr uint8_t MODE_COUNT = 9;
 
   /// Start shared data and the network task (WiFi is started separately).
   void begin();
