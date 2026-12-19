@@ -24,6 +24,8 @@ namespace SkyData {
     bool     planeNearby  = false;    // airborne aircraft within the set radius
     Aircraft plane;                   // the nearest one
     uint8_t  planeCount   = 0;        // aircraft in range, including plane
+    uint8_t  planeMapCount = 0;
+    Aircraft planeMap[ADSB_MAP_MAX];
     uint32_t planeUpdatedMs = 0;
 
     // Radar
@@ -46,7 +48,8 @@ namespace SkyData {
   void   unlock();
 
   // Writers (network task)
-  void publishPlane(bool nearby, const Aircraft& a, uint8_t count);
+  void publishPlane(bool nearby, const Aircraft& a, uint8_t count,
+                    const Aircraft* map = nullptr, uint8_t mapCount = 0);
   void publishRadar(const uint8_t* grids, uint8_t frames, const RainInfo& rain);
   void publishForecast(const Weather::Forecast& f);
 

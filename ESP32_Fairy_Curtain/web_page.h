@@ -139,9 +139,10 @@ footer{max-width:760px;margin:0 auto;padding:8px 16px 28px;text-align:center;col
   <div class="row"><label>Okruh<small>km od polohy, 1–100</small></label><input type="number" min="1" max="100" data-k="planeRadius" oninput="viewDraw()"></div>
   <div class="row"><label>Minimální výška<small>m, ignoruje např. letiště</small></label><input type="number" min="0" max="15000" step="50" data-k="planeMinAlt"></div>
   <div class="row"><label>Jen letadla s volacím znakem</label><input type="checkbox" data-k="planeCallsign"></div>
-  <div class="row"><label>Interval dotazů<small>s, 5–300</small></label><input type="number" min="5" max="300" data-k="planePeriod"></div>
+  <div class="row"><label>Čas obnovy dat<small>s, 5–300</small></label><input type="number" min="5" max="300" data-k="planePeriod"></div>
   <div class="row"><label>Zobrazit aspoň<small>s, i když letadlo odletí</small></label><input type="number" min="0" max="120" data-k="planeMinShow"></div>
   <div class="row"><label>Barva podle výšky<small>červená pod 1 km, oranžová, žlutá, zelená, tyrkysová nad 9 km</small></label><input type="checkbox" data-k="planeColAlt"></div>
+  <div class="row"><label>Zobrazovat stopu letu</label><input type="checkbox" data-k="planeTrail"></div>
   <div class="row"><label>Jinak barva letadla</label><select class="col" data-k="planeCol" data-type="int"></select></div>
  </div>
  <div class="card"><h2>Směr výhledu</h2>
@@ -242,7 +243,7 @@ const EN={'Tato deska nemá přídavnou paměť (PSRAM), na radar jí nestačí 
 'Kde závěs je':'Where the curtain is','Hledat obec':'Search a town','potřebuje internet v telefonu / počítači':'needs internet on this phone / computer','např. Brno':'e.g. Vienna','Název místa':'Place name','Zeměpisná šířka':'Latitude','Zeměpisná délka':'Longitude',
 'Poloha určuje okruh pro letadla i déšť a bílou LED uprostřed radaru.':'The position sets the radius for aircraft and rain and the white LED in the middle of the radar.',
 'Letadla (adsb.fi)':'Aircraft (adsb.fi)','Zobrazovat letadla':'Show aircraft','Okruh':'Radius','km od polohy, 1–100':'km from the position, 1–100','Minimální výška':'Minimum altitude','m, ignoruje např. letiště':'m, ignores e.g. an airport',
-'Jen letadla s volacím znakem':'Only aircraft with a callsign','Interval dotazů':'Poll interval','s, 5–300':'s, 5–300','Zobrazit aspoň':'Show at least','s, i když letadlo odletí':'s, even when the aircraft is gone',
+'Jen letadla s volacím znakem':'Only aircraft with a callsign','Čas obnovy dat':'Data refresh time','Interval dotazů':'Poll interval','Zobrazovat stopu letu':'Show flight trail','s, 5–300':'s, 5–300','Zobrazit aspoň':'Show at least','s, i když letadlo odletí':'s, even when the aircraft is gone',
 'Směr výhledu':'Viewing direction','Letadlo ve směru, kam se díváš (např. z okna), se ukáže i za okruhem a má přednost před ostatními.':'An aircraft in the direction you look (e.g. from a window) is shown even beyond the radius and has priority over the others.',
 'Používat směr výhledu':'Use the viewing direction','Směr':'Direction','S – sever':'N – north','SV – severovýchod':'NE – north-east','V – východ':'E – east','JV – jihovýchod':'SE – south-east','J – jih':'S – south','JZ – jihozápad':'SW – south-west','Z – západ':'W – west','SZ – severozápad':'NW – north-west',
 'Šířka výhledu':'View width','± stupňů od směru, 5–90':'± degrees from the direction, 5–90','Dosah ve výhledu':'Range in the view','km, 1–50, nezávisle na okruhu':'km, 1–50, independent of the radius',

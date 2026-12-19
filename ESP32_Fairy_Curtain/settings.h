@@ -81,6 +81,7 @@ namespace Settings {
     uint16_t motifId;             // Motifs id shown on the motif screen
     bool     motifCycle;          // go through all motifs in turn
     uint16_t motifCycleS;         // seconds per motif when cycling
+    bool     planeTrail;          // one-pixel trail behind aircraft
   };
 
   /// Load from flash (defaults when empty or from another layout).

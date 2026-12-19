@@ -16,7 +16,7 @@ the [LED_Matrix_Panel](https://github.com/petus/LED_Matrix_Panel) project.
 | Screen | On the curtain |
 |--------|----------------|
 | Clock | HH:MM in large digits, date below (optional), selectable colours |
-| Aircraft | plane icon rotated to its heading (north up), colour by altitude: red < 1 km, orange, yellow, green, cyan > 9 km |
+| Aircraft | map within the configured radius (40 km by default), with Prague as a white dot in the centre, individual aircraft as 2×2 coloured marks and a one-pixel trail behind the heading |
 | Weather | icon (sun, moon, clouds, rain, snow, thunderstorm, fog) and temperature coloured by value |
 | Radar | 20 × 20 crop around your location (about 120 × 120 km) in ČHMÚ colours, white dot = you, pink = Czech border. ČHMÚ for the Czech Republic, RainViewer for the rest of the world. **Boards with PSRAM only.** |
 | Motif | Christmas motif from the library (tree, star, comet, snowflake, snowman, bell, advent wreath, gift, candy cane, bauble, gingerbread man, holly, Santa hat, carp, PF with year) or your own from the editor; one fixed, or all in turn |

@@ -121,7 +121,9 @@ bool fetch(double lat, double lon, const Filter& filter, Result* out) {
 
     const bool bestInView = inView && d < bestView;
     const bool bestNearby = near && d < bestNear;
-    if (!bestInView && !bestNearby) continue;               // counted only
+    // Count only aircraft that pass the filters; map data includes every
+    // aircraft inside the circular radius.
+    if (!near && !inView) continue;
 
     copyTrimmed(a.reg,  sizeof(a.reg),  p["r"] | "");
     copyTrimmed(a.type, sizeof(a.type), p["t"] | "");
@@ -137,6 +139,9 @@ bool fetch(double lat, double lon, const Filter& filter, Result* out) {
     }
     a.bearingDeg = b;
     a.inView     = inView;
+    if (near && out->mapCount < ADSB_MAP_MAX) {
+      out->map[out->mapCount++] = a;
+    }
     if (bestInView) { bestView = d; viewed  = a; haveView = true; }
     if (bestNearby) { bestNear = d; nearest = a; haveNear = true; }
   }

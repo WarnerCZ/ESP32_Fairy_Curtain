@@ -306,7 +306,7 @@ void update() {
   uint32_t key = mix(2166136261u, (uint32_t)s_screen);
   key = mix(key, cfg.clockColor | cfg.dateColor << 8 | cfg.planeColor << 16 |
                  (cfg.clockDate ? 1u << 24 : 0) | (cfg.planeColorAlt ? 1u << 25 : 0) |
-                 (cfg.radarBorder ? 1u << 26 : 0));
+                 (cfg.radarBorder ? 1u << 26 : 0) | (cfg.planeTrail ? 1u << 27 : 0));
   switch (s_screen) {
     case Screen::Setup:
     case Screen::Connecting:
@@ -327,9 +327,14 @@ void update() {
       break;
     case Screen::Plane:
       key = mix(key, s_havePlane);
-      if (s_havePlane) {
-        key = mix(key, (uint32_t)lroundf(s_shownPlane.trackDeg / 5.0f));
-        key = mix(key, (uint32_t)Screens::altitudeColor(s_shownPlane.altM));
+      key = mix(key, s.planeMapCount);
+      for (uint8_t i = 0; i < s.planeMapCount; i++) {
+        key = mix(key, (uint32_t)lroundf(s.planeMap[i].lat * 1000.0f));
+        key = mix(key, (uint32_t)lroundf(s.planeMap[i].lon * 1000.0f));
+        key = mix(key, (uint32_t)s.planeMap[i].altM);
+        key = mix(key, s.planeMap[i].hasTrack
+                           ? (uint32_t)lroundf(s.planeMap[i].trackDeg / 5.0f)
+                           : 0xFFFFFFFFu);
       }
       break;
     case Screen::Forecast:
@@ -368,7 +373,8 @@ void update() {
       Screens::clock(f, timeOk ? &local : nullptr, cfg);
       break;
     case Screen::Plane:
-      Screens::plane(f, s_havePlane ? &s_shownPlane : nullptr, cfg);
+      Screens::plane(f, s.planeMapCount ? s.planeMap : nullptr,
+                     s.planeMapCount, cfg);
       break;
     case Screen::Forecast:
       Screens::forecast(f, s.forecast.valid ? &s.forecast : nullptr);

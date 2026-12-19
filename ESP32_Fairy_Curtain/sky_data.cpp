@@ -49,12 +49,18 @@ void unlock() {
   xSemaphoreGive(s_mutex);
 }
 
-void publishPlane(bool nearby, const Aircraft& a, uint8_t count) {
+void publishPlane(bool nearby, const Aircraft& a, uint8_t count,
+                  const Aircraft* map, uint8_t mapCount) {
   State& s = lock();
   s.planeValid     = true;
   s.planeNearby    = nearby;
   if (nearby) s.plane = a;
   s.planeCount     = nearby ? count : 0;
+  s.planeMapCount  = 0;
+  if (map && mapCount) {
+    s.planeMapCount = mapCount > ADSB_MAP_MAX ? ADSB_MAP_MAX : mapCount;
+    memcpy(s.planeMap, map, s.planeMapCount * sizeof(Aircraft));
+  }
   s.planeUpdatedMs = millis();
   unlock();
 }

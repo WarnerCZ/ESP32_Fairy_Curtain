@@ -24,7 +24,7 @@ constexpr const char* KEY_SSID      = "ssid";
 constexpr const char* KEY_PASS      = "pass";
 
 // Bump when Values changes so old blobs are not misread.
-constexpr uint16_t LAYOUT_VERSION = 1;
+constexpr uint16_t LAYOUT_VERSION = 2;
 
 Settings::Values  s_values;
 SemaphoreHandle_t s_mutex = nullptr;
@@ -126,6 +126,7 @@ Values defaults() {
   v.motifId     = 0;
   v.motifCycle  = false;
   v.motifCycleS = DEFAULT_MOTIF_CYCLE_S;
+  v.planeTrail  = DEFAULT_PLANE_TRAIL;
   return v;
 }
 
@@ -161,11 +162,14 @@ void begin() {
   // from an older firmware: take what it has, the new fields keep defaults
   // (sanitize() catches padding bytes that landed in a new field).
   const size_t len = p.getBytesLength(KEY_VALUES);
+  const uint16_t storedLayout = p.getUShort(KEY_LAYOUT, 0);
   bool stored = false;
-  if (p.getUShort(KEY_LAYOUT, 0) == LAYOUT_VERSION && len > 0 && len <= sizeof(Values)) {
+  if ((storedLayout == 1 || storedLayout == LAYOUT_VERSION) &&
+      len > 0 && len <= sizeof(Values)) {
     static Values tmp;
     if (p.getBytes(KEY_VALUES, &tmp, sizeof(tmp)) == len) {
       memcpy(&s_values, &tmp, len);
+      if (storedLayout == 1) s_values.planeTrail = DEFAULT_PLANE_TRAIL;
       stored = true;
       if (len != sizeof(Values)) DEBUG_LOG("CFG", "Older settings layout (%u B), new fields set to defaults", (unsigned)len);
     }
@@ -329,6 +333,7 @@ void toJson(const Values& v, JsonObject o) {
   o["motifId"]     = v.motifId;
   o["motifCycle"]  = v.motifCycle;
   o["motifCycleS"] = v.motifCycleS;
+  o["planeTrail"]  = v.planeTrail;
 }
 
 void fromJson(JsonObjectConst j, Values& v) {
@@ -358,6 +363,7 @@ void fromJson(JsonObjectConst j, Values& v) {
   if (j["planeMinAlt"].is<int>())    v.planeMinAltM      = clampT(j["planeMinAlt"].as<int>(), 0, 15000);
   if (j["planeCallsign"].is<bool>()) v.planeCallsignOnly = j["planeCallsign"];
   if (j["planeColAlt"].is<bool>())   v.planeColorAlt     = j["planeColAlt"];
+  if (j["planeTrail"].is<bool>())    v.planeTrail        = j["planeTrail"];
   colorFromJson(j["planeCol"], &v.planeColor, false);
   if (j["viewOn"].is<bool>())   v.viewEnabled = j["viewOn"];
   if (j["viewDir"].is<int>())   v.viewDirDeg  = ((j["viewDir"].as<int>() % 360) + 360) % 360;

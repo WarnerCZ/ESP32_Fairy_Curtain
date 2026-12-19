@@ -22,9 +22,10 @@ namespace Screens {
   /// local == nullptr -> time not known yet ("--:--").
   void clock(Frame& f, const struct tm* local, const Settings::Values& cfg);
 
-  /// Aircraft icon turned to its ground track (north = up), coloured by
-  /// altitude or with a fixed colour. a == nullptr -> "no aircraft" picture.
-  void plane(Frame& f, const Aircraft* a, const Settings::Values& cfg);
+  /// Airport-style map: Prague in the centre, aircraft in a 40 km circle
+  /// by default, with 2x2 aircraft marks and a flight-direction trail.
+  void plane(Frame& f, const Aircraft* map, uint8_t mapCount,
+             const Settings::Values& cfg);
 
   /// Weather now: icon + temperature. f == nullptr -> waiting picture.
   void forecast(Frame& f, const Weather::Forecast* fc);

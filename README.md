@@ -16,7 +16,7 @@ z projektu [LED_Matrix_Panel](https://github.com/petus/LED_Matrix_Panel).
 | Obrazovka | Na závěsu |
 |-----------|-----------|
 | Hodiny | HH:MM velkými číslicemi, pod nimi datum (volitelně), barvy volitelné |
-| Letadlo | ikona letadla natočená podle kurzu (sever nahoře), barva podle výšky: červená < 1 km, oranžová, žlutá, zelená, tyrkysová > 9 km |
+| Letadlo | mapa ve zvoleném okruhu (výchozí 40 km), bílý bod uprostřed = Praha, jednotlivá letadla jako 2×2 barevné tečky podle výšky a jedna stopa za kurzem letu |
 | Počasí | ikona (slunce, měsíc, mraky, déšť, sníh, bouřka, mlha) a teplota barvou podle teploty |
 | Radar | výřez 20 × 20 bodů kolem polohy (asi 120 × 120 km) v barvách ČHMÚ, bílý bod = poloha, růžová hranice republiky. ČHMÚ pro Českou republiku, RainViewer pro zbytek světa. **Jen na deskách s PSRAM.** |
 | Motiv | vánoční motiv z knihovny (stromeček, hvězda, kometa, vločka, sněhulák, zvonek, adventní věnec, dárek, cukrová hůlka, baňka, perníček, cesmína, Santova čepice, kapr, PF s rokem) nebo vlastní z editoru; jeden vybraný, nebo všechny po řadě |

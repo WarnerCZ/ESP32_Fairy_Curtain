@@ -219,14 +219,37 @@ void clock(Frame& f, const struct tm* t, const Settings::Values& cfg) {
   }
 }
 
-void plane(Frame& f, const Aircraft* a, const Settings::Values& cfg) {
+void plane(Frame& f, const Aircraft* map, uint8_t mapCount,
+           const Settings::Values& cfg) {
   f.clear();
-  if (!a) {                                   // forced aircraft screen, nothing around
-    centeredText(f, 7, "--", PX_WHITE);
-    return;
+  f.set(CURTAIN_W / 2, CURTAIN_H / 2, PX_WHITE);  // Prague
+
+  const float radiusKm = cfg.planeRadiusKm > 0 ? (float)cfg.planeRadiusKm : 40.0f;
+  const float mapScale = (CURTAIN_W / 2 - 1.0f) / radiusKm;
+
+  for (uint8_t i = 0; i < mapCount; i++) {
+    const Aircraft& a = map[i];
+    const float dxKm = sinf(a.bearingDeg * M_PI / 180.0f) * a.distKm;
+    const float dyKm = cosf(a.bearingDeg * M_PI / 180.0f) * a.distKm;
+    int cx = (int)lroundf(CURTAIN_W / 2.0f + dxKm * mapScale);
+    int cy = (int)lroundf(CURTAIN_H / 2.0f - dyKm * mapScale);
+
+    if (cx < 0 || cx >= CURTAIN_W || cy < 0 || cy >= CURTAIN_H) continue;
+
+    const uint8_t c = cfg.planeColorAlt ? altitudeColor(a.altM) : cfg.planeColor;
+
+    if (cfg.planeTrail && a.hasTrack) {
+      const float trailDeg = a.trackDeg + 180.0f;
+      const float tx = cx + sinf(trailDeg * M_PI / 180.0f) * 2.2f;
+      const float ty = cy - cosf(trailDeg * M_PI / 180.0f) * 2.2f;
+      f.set((int)lroundf(tx), (int)lroundf(ty), c);
+    }
+
+    // A 2x2 mark, top-left aligned and clamped to the 20x20 raster.
+    const int x0 = cx > CURTAIN_W - 2 ? CURTAIN_W - 2 : (cx < 1 ? 0 : cx - 1);
+    const int y0 = cy > CURTAIN_H - 2 ? CURTAIN_H - 2 : (cy < 1 ? 0 : cy - 1);
+    Draw::fillRect(f, x0, y0, 2, 2, c);
   }
-  const uint8_t c = cfg.planeColorAlt ? altitudeColor(a->altM) : cfg.planeColor;
-  planeIcon(f, a->hasTrack ? a->trackDeg : 0.0f, c);
 }
 
 void forecast(Frame& f, const Weather::Forecast* fc) {

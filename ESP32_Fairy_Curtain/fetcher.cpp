@@ -70,7 +70,7 @@ void pollPlane(bool force) {
   f.viewRangeKm  = cfg.viewRangeKm;
   ADSB::Result r;
   if (ADSB::fetch(cfg.homeLat, cfg.homeLon, f, &r)) {
-    SkyData::publishPlane(r.found, r.plane, r.count);
+    SkyData::publishPlane(r.found, r.plane, r.count, r.map, r.mapCount);
   } else if (Net::lastHttpCode() == 429) {
     // Too many requests from this IP (other devices at home ask adsb.fi too).
     uint32_t wait = Net::lastRetryAfterS() * 1000UL;

@@ -8,11 +8,13 @@
  *   - in the viewing sector (optional): bearing within ±half-width of the
  *     viewing direction and not farther than the viewing range.
  * Shown is the nearest aircraft in the viewing sector; when there is none,
- * the nearest one within the radius.
+ * the nearest one within the radius. The complete set within the circular
+ * radius is also retained for the map view.
  */
 #pragma once
-
 #include <stdint.h>
+
+#define ADSB_MAP_MAX 32
 
 struct Aircraft {
   char  callsign[10] = "";   // flight number, e.g. "CSA123" (may be empty)
@@ -56,6 +58,8 @@ namespace ADSB {
     bool     found = false;   // an airborne aircraft passes the filter
     Aircraft plane;           // the nearest one
     uint8_t  count = 0;       // how many aircraft pass the filter (incl. plane)
+    uint8_t  mapCount = 0;    // aircraft inside the circular radius
+    Aircraft map[ADSB_MAP_MAX];
   };
 
   /// Aircraft around (lat, lon): the nearest one that passes the filter

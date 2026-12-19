@@ -123,13 +123,14 @@
 #define DEFAULT_TIME_ZONE       "CET-1CEST,M3.5.0,M10.5.0/3"
 
 #define DEFAULT_PLANE_ENABLED   true
-#define DEFAULT_PLANE_RADIUS_KM 10
+#define DEFAULT_PLANE_RADIUS_KM 40
 #define DEFAULT_PLANE_PERIOD_S  10               // adsb.fi allows 1 request/s
 #define DEFAULT_PLANE_MIN_SHOW_S 10
 #define DEFAULT_PLANE_MIN_ALT_M 0
 #define DEFAULT_PLANE_CALLSIGN_ONLY false
 #define DEFAULT_PLANE_COLOR_ALT true             // colour by altitude (else fixed colour)
 #define DEFAULT_PLANE_COLOR     PX_YELLOW
+#define DEFAULT_PLANE_TRAIL     true              // one-pixel trail behind the aircraft
 
 #define DEFAULT_RADAR_ENABLED   true
 #define DEFAULT_RAIN_RADIUS_KM  50
