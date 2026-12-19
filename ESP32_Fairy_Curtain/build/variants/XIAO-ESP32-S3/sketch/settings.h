@@ -1,0 +1,116 @@
+#line 1 "C:\\Users\\Ales\\Documents\\PlatformIO\\Projects\\ESP32_Fairy_Curtain-0.1.3\\ESP32_Fairy_Curtain\\settings.h"
+/**
+ * @file    settings.h
+ * @brief   User settings – edited in the web interface, stored in flash (NVS).
+ *
+ * Values are kept in one struct. Readers take a copy (get()), the web
+ * interface writes a whole new struct (set()), which is saved at once.
+ * Both are protected by a mutex: the network task, the Bluetooth task and
+ * the main loop read the settings at the same time.
+ *
+ * WiFi credentials are stored under separate keys, so a firmware update that
+ * changes the settings layout falls back to defaults but keeps the WiFi.
+ * New fields always go to the END of Values (see Settings::begin).
+ */
+#pragma once
+
+#include <stdint.h>
+#include <ArduinoJson.h>
+
+namespace Settings {
+
+  struct Values {
+    // Device
+    char     hostname[32];
+    char     timeZone[48];        // POSIX TZ string
+    uint8_t  language;            // LANG_CS / LANG_EN
+    // Position
+    double   homeLat;
+    double   homeLon;
+    char     homeName[48];        // only for display in the web interface
+    // Aircraft
+    bool     planeEnabled;
+    uint16_t planeRadiusKm;
+    uint16_t planePeriodS;
+    uint16_t planeMinShowS;
+    uint16_t planeMinAltM;
+    bool     planeCallsignOnly;
+    bool     planeColorAlt;       // colour by altitude, else planeColor
+    uint8_t  planeColor;          // curtain colour byte
+    bool     viewEnabled;         // viewing sector
+    uint16_t viewDirDeg;
+    uint8_t  viewHalfDeg;
+    uint16_t viewRangeKm;
+    // Radar
+    bool     radarEnabled;
+    uint16_t rainRadiusKm;
+    uint8_t  rainMinDbz;
+    uint8_t  radarFrames;         // 1..RADAR_FRAMES_MAX (only the newest is shown)
+    uint8_t  radarSource;         // RADAR_SRC_*
+    bool     radarBorder;         // state border on the radar picture
+    // Clock and forecast
+    uint8_t  clockColor;          // curtain colour byte
+    uint8_t  dateColor;
+    bool     clockDate;
+    bool     forecastEnabled;
+    uint16_t forecastEveryS;      // clock this long between two forecasts
+    uint16_t forecastShowS;       // forecast shown this long
+    // Screens
+    uint8_t  screenMode;          // Station::Mode, remembered over restarts
+    uint8_t  rotateMask;          // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif, 5 sun, 6 moon
+    uint16_t rotateS;
+    bool     rotateRadarDry;
+    uint8_t  autoPlane;           // auto mode: 0 at once, 1 now and then, 2 never
+    uint16_t autoPlaneEveryS;
+    uint16_t autoPlaneShowS;
+    // Brightness and night
+    uint8_t  brightDay;           // percent 1..100
+    uint8_t  brightNight;
+    uint8_t  nightMode;           // 0 off, 1 time range, 2 sunset..sunrise
+    uint16_t nightStartMin;       // minutes after midnight
+    uint16_t nightEndMin;
+    uint8_t  nightAction;         // 0 dim, 1 curtain off
+    bool     nightClockOnly;
+    // Curtain (Bluetooth)
+    bool     fairyEnabled;        // false = Bluetooth link closed (phone app can connect)
+    char     fairyMac[18];        // "aa:bb:cc:dd:ee:ff", "" = take the first curtain found
+    uint16_t fairyRotation;       // mounting: 0 / 90 / 180 / 270 clockwise
+    bool     fairyFlipH;
+    bool     fairyFlipV;
+    uint16_t fairyRefreshMin;     // send the same picture again (0 = never)
+    // Motifs (added in 0.1.1 – new fields always at the end)
+    uint16_t motifId;             // Motifs id shown on the motif screen
+    bool     motifCycle;          // go through all motifs in turn
+    uint16_t motifCycleS;         // seconds per motif when cycling
+    bool     planeTrail;          // one-pixel trail behind aircraft
+    bool     sunCurve;             // show the Sun trajectory
+    bool     sunHorizon;           // show the horizon line
+    bool     sunBackground;        // show blue bottom rows
+    bool     moonHorizon;          // show the horizon line
+    bool     moonStars;            // show a few stars
+    bool     moonFullDisc;         // show the full disc; false = illuminated phase only
+  };
+
+  /// Load from flash (defaults when empty or from another layout).
+  void begin();
+
+  /// Copy of the current values.
+  Values get();
+
+  /// Replace all values and save them to flash.
+  void set(const Values& v);
+
+  /// Back to defaults and forget the WiFi.
+  void factoryReset();
+
+  // WiFi credentials
+  void wifi(char* ssid, size_t ssidCap, char* pass, size_t passCap);
+  void setWifi(const char* ssid, const char* pass);
+  void clearWifi();
+
+  // JSON form used by the web interface and for export / import.
+  void toJson(const Values& v, JsonObject out);
+  /// Apply the keys present in json onto v; values are range-checked.
+  void fromJson(JsonObjectConst json, Values& v);
+
+}  // namespace Settings

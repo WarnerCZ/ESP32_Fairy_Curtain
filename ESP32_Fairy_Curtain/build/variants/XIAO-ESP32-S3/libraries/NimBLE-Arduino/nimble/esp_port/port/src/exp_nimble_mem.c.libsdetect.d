@@ -1,0 +1,12 @@
+exp_nimble_mem.o: \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src\nimble\esp_port\port\src\exp_nimble_mem.c \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/esp_common/include/esp_attr.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/dio_opi/include/sdkconfig.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/heap/include/esp_heap_caps.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/heap/include/multi_heap.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/esp_common/include/esp_err.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/newlib/platform_include/stdio.h \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/include/esp_common/include/esp_compiler.h \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src/nimconfig.h \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src/nimconfig_rename.h \
+ C:/Users/Ales/Documents/Arduino/libraries/NimBLE-Arduino/src/nimble/esp_port/port/include/esp_nimble_mem.h

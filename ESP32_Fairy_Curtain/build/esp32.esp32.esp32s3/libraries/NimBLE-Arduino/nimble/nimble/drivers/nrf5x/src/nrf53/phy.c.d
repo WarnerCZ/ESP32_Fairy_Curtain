@@ -1,0 +1,2 @@
+C:\Users\Ales\Documents\PlatformIO\Projects\ESP32_Fairy_Curtain-0.1.3\ESP32_Fairy_Curtain\build\esp32.esp32.esp32s3\libraries\NimBLE-Arduino\nimble\nimble\drivers\nrf5x\src\nrf53\phy.c.o: \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src\nimble\nimble\drivers\nrf5x\src\nrf53\phy.c

@@ -100,7 +100,7 @@ void centeredText(Frame& f, int y, const char* s, uint8_t c) {
 // -----------------------------------------------------------------------------
 //  Weather icons, drawn into rows 0..12
 // -----------------------------------------------------------------------------
-void sun(Frame& f, float cx, float cy, float r, bool rays) {
+void sunIcon(Frame& f, float cx, float cy, float r, bool rays) {
   disc(f, cx, cy, r, PX_YELLOW);
   if (!rays) return;
   const float d = r + 2.0f;
@@ -140,11 +140,11 @@ void weatherIcon(Frame& f, Weather::Kind k, bool isDay) {
   using K = Weather::Kind;
   switch (k) {
     case K::Clear:
-      if (isDay) sun(f, 10.0f, 6.5f, 3.3f, true);
+      if (isDay) sunIcon(f, 10.0f, 6.5f, 3.3f, true);
       else       moon(f);
       break;
     case K::PartlyCloudy:
-      if (isDay) sun(f, 7.0f, 4.5f, 2.6f, true);
+      if (isDay) sunIcon(f, 7.0f, 4.5f, 2.6f, true);
       else       { disc(f, 7.0f, 4.0f, 3.0f, PX_WHITE); disc(f, 8.6f, 2.8f, 2.5f, PX_OFF); }
       cloud(f, 2.0f, 11.0f, PX_WHITE);
       break;
@@ -326,7 +326,7 @@ void sun(Frame& f, const struct tm* local, const Settings::Values& cfg) {
   const float p = (set > rise) ? (float)(now - rise) / (float)(set - rise) : 0.5f;
   const int cx = 1 + (int)lroundf(p * (CURTAIN_W - 3));
   const int cy = 16 - (int)lroundf(sinf(p * (float)M_PI) * 12.0f);
-  sun(f, (float)cx, (float)cy, 1.8f, true);
+  sunIcon(f, (float)cx, (float)cy, 1.8f, true);
 }
 
 void moon(Frame& f, const struct tm* local, const Settings::Values& cfg) {

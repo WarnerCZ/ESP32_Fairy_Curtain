@@ -1,0 +1,4 @@
+C:\Users\Ales\Documents\PlatformIO\Projects\ESP32_Fairy_Curtain-0.1.3\ESP32_Fairy_Curtain\build\variants\XIAO-ESP32-S3-Plus\libraries\NimBLE-Arduino\nimble\ext\tinycrypt\src\ecc.c.o: \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src\nimble\ext\tinycrypt\src\ecc.c \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src/nimble/ext/tinycrypt/include/tinycrypt/ecc.h \
+ C:\Users\Ales\Documents\Arduino\libraries\NimBLE-Arduino\src/nimble/ext/tinycrypt/include/tinycrypt/ecc_platform_specific.h

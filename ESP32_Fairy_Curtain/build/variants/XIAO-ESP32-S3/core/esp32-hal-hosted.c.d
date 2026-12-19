@@ -1,0 +1,3 @@
+C:\Users\Ales\Documents\PlatformIO\Projects\ESP32_Fairy_Curtain-0.1.3\ESP32_Fairy_Curtain\build\variants\XIAO-ESP32-S3\core\esp32-hal-hosted.c.o: \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\hardware\esp32\3.3.10\cores\esp32\esp32-hal-hosted.c \
+ C:\Users\Ales\AppData\Local\Arduino15\packages\esp32\tools\esp32s3-libs\3.3.10/dio_opi/include/sdkconfig.h
