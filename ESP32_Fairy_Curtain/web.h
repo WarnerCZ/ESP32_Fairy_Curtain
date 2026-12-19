@@ -9,7 +9,7 @@
  *   GET  /api/scan         WiFi networks around ({done:false} while scanning)
  *   POST /api/wifi         {ssid, pass} – connect to a home network
  *   POST /api/wifi/forget  forget the home network -> access point
- *   POST /api/mode         {mode: AUTO|CLOCK|PLANE|RADAR|FORECAST|ROTATE|MOTIF}
+ *   POST /api/mode         {mode: AUTO|CLOCK|PLANE|RADAR|FORECAST|ROTATE|MOTIF|SUN}
  *   POST /api/curtain/test       colour test picture for 15 s
  *   GET  /api/motifs             motif list {builtin:[{id,name}], user:[…], active, chosen, cycle}
  *   GET  /api/motif?id=N         one motif {id, name, user, px: 800 hex chars}

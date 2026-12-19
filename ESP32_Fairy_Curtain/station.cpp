@@ -25,7 +25,7 @@
 
 namespace {
 
-enum class Screen : uint8_t { Setup, Connecting, Ip, Off, Clock, Plane, Radar, Forecast, Test, Motif, Preview };
+enum class Screen : uint8_t { Setup, Connecting, Ip, Off, Clock, Plane, Radar, Forecast, Test, Motif, Preview, Sun };
 
 const char* screenName(Screen s) {
   switch (s) {
@@ -40,6 +40,7 @@ const char* screenName(Screen s) {
     case Screen::Test:       return "test";
     case Screen::Motif:      return "motif";
     case Screen::Preview:    return "editor";
+    case Screen::Sun:        return "sun";
   }
   return "?";
 }
@@ -153,8 +154,8 @@ Screen autoScreen(const SkyData::State& s, const Settings::Values& cfg, uint32_t
 }
 
 // --- Rotate -----------------------------------------------------------------
-constexpr uint8_t ROT_N = 5;
-constexpr Screen ROTATION[ROT_N] = { Screen::Clock, Screen::Forecast, Screen::Radar, Screen::Plane, Screen::Motif };
+constexpr uint8_t ROT_N = 6;
+constexpr Screen ROTATION[ROT_N] = { Screen::Clock, Screen::Forecast, Screen::Radar, Screen::Plane, Screen::Motif, Screen::Sun };
 
 bool rotationHas(uint8_t i, const SkyData::State& s, const Settings::Values& cfg, uint32_t now) {
   if (!(cfg.rotateMask & (1 << i))) return false;            // not chosen
@@ -165,6 +166,7 @@ bool rotationHas(uint8_t i, const SkyData::State& s, const Settings::Values& cfg
                                   (s.rain.nearby || cfg.rotateRadarDry);
     case Screen::Plane:    return planeAvailable(s, cfg, now);
     case Screen::Motif:    return true;
+    case Screen::Sun:      return true;
     default:               return false;
   }
 }
@@ -211,6 +213,7 @@ Screen chooseScreen(const SkyData::State& s, const Settings::Values& cfg,
       if (Fetcher::radarAvailable()) return Screen::Radar;
       break;
     case Station::Mode::Forecast: return Screen::Forecast;
+    case Station::Mode::Sun:      return Screen::Sun;
     case Station::Mode::Rotate:   return rotateScreen(s, cfg, now);
     case Station::Mode::Motif:    return Screen::Motif;
     case Station::Mode::Auto:     break;
@@ -306,7 +309,9 @@ void update() {
   uint32_t key = mix(2166136261u, (uint32_t)s_screen);
   key = mix(key, cfg.clockColor | cfg.dateColor << 8 | cfg.planeColor << 16 |
                  (cfg.clockDate ? 1u << 24 : 0) | (cfg.planeColorAlt ? 1u << 25 : 0) |
-                 (cfg.radarBorder ? 1u << 26 : 0) | (cfg.planeTrail ? 1u << 27 : 0));
+                 (cfg.radarBorder ? 1u << 26 : 0) | (cfg.planeTrail ? 1u << 27 : 0) |
+                 (cfg.sunCurve ? 1u << 28 : 0) | (cfg.sunHorizon ? 1u << 29 : 0) |
+                 (cfg.sunBackground ? 1u << 30 : 0));
   switch (s_screen) {
     case Screen::Setup:
     case Screen::Connecting:
@@ -324,6 +329,10 @@ void update() {
       break;
     case Screen::Clock:
       key = mix(key, timeOk ? (uint32_t)(local.tm_yday * 1440 + local.tm_hour * 60 + local.tm_min) : 0xFFFFFFFF);
+      break;
+    case Screen::Sun:
+      key = mix(key, timeOk ? (uint32_t)(local.tm_yday * 1440 + local.tm_hour * 60 + local.tm_min) : 0xFFFFFFFF);
+      key = mix(key, (uint32_t)(cfg.homeLat * 1000) ^ (uint32_t)(cfg.homeLon * 1000));
       break;
     case Screen::Plane:
       key = mix(key, s_havePlane);
@@ -371,6 +380,9 @@ void update() {
       break;
     case Screen::Clock:
       Screens::clock(f, timeOk ? &local : nullptr, cfg);
+      break;
+    case Screen::Sun:
+      Screens::sun(f, timeOk ? &local : nullptr, cfg);
       break;
     case Screen::Plane:
       Screens::plane(f, s.planeMapCount ? s.planeMap : nullptr,
@@ -444,6 +456,7 @@ const char* modeName(Mode m) {
     case Mode::Forecast: return "FORECAST";
     case Mode::Rotate:   return "ROTATE";
     case Mode::Motif:    return "MOTIF";
+    case Mode::Sun:      return "SUN";
   }
   return "?";
 }

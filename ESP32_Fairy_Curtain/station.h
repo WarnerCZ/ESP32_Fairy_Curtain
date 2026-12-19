@@ -30,8 +30,8 @@ namespace Station {
   /// Motif    – Christmas / own motif (one chosen, or all in turn)
   /// The mode is saved in the settings and survives a restart (numbers are
   /// stored – only append new modes).
-  enum class Mode : uint8_t { Auto, Clock, Plane, Radar, Forecast, Rotate, Motif };
-  constexpr uint8_t MODE_COUNT = 7;
+  enum class Mode : uint8_t { Auto, Clock, Plane, Radar, Forecast, Rotate, Motif, Sun };
+  constexpr uint8_t MODE_COUNT = 8;
 
   /// Start shared data and the network task (WiFi is started separately).
   void begin();

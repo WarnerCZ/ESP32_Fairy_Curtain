@@ -24,7 +24,7 @@ constexpr const char* KEY_SSID      = "ssid";
 constexpr const char* KEY_PASS      = "pass";
 
 // Bump when Values changes so old blobs are not misread.
-constexpr uint16_t LAYOUT_VERSION = 2;
+constexpr uint16_t LAYOUT_VERSION = 3;
 
 Settings::Values  s_values;
 SemaphoreHandle_t s_mutex = nullptr;
@@ -127,6 +127,9 @@ Values defaults() {
   v.motifCycle  = false;
   v.motifCycleS = DEFAULT_MOTIF_CYCLE_S;
   v.planeTrail  = DEFAULT_PLANE_TRAIL;
+  v.sunCurve     = true;
+  v.sunHorizon   = true;
+  v.sunBackground = true;
   return v;
 }
 
@@ -164,7 +167,7 @@ void begin() {
   const size_t len = p.getBytesLength(KEY_VALUES);
   const uint16_t storedLayout = p.getUShort(KEY_LAYOUT, 0);
   bool stored = false;
-  if ((storedLayout == 1 || storedLayout == LAYOUT_VERSION) &&
+  if ((storedLayout == 1 || storedLayout == 2 || storedLayout == LAYOUT_VERSION) &&
       len > 0 && len <= sizeof(Values)) {
     static Values tmp;
     if (p.getBytes(KEY_VALUES, &tmp, sizeof(tmp)) == len) {
@@ -309,6 +312,7 @@ void toJson(const Values& v, JsonObject o) {
   o["rotRadar"]    = (v.rotateMask & 4) != 0;
   o["rotPlane"]    = (v.rotateMask & 8) != 0;
   o["rotMotif"]    = (v.rotateMask & 16) != 0;
+  o["rotSun"]      = (v.rotateMask & 32) != 0;
   o["rotS"]        = v.rotateS;
   o["rotRadarDry"] = v.rotateRadarDry;
   o["autoPlane"]      = v.autoPlane;
@@ -334,6 +338,9 @@ void toJson(const Values& v, JsonObject o) {
   o["motifCycle"]  = v.motifCycle;
   o["motifCycleS"] = v.motifCycleS;
   o["planeTrail"]  = v.planeTrail;
+  o["sunCurve"]     = v.sunCurve;
+  o["sunHorizon"]   = v.sunHorizon;
+  o["sunBackground"] = v.sunBackground;
 }
 
 void fromJson(JsonObjectConst j, Values& v) {
@@ -384,8 +391,8 @@ void fromJson(JsonObjectConst j, Values& v) {
   if (j["fcShow"].is<int>())   v.forecastShowS   = clampT(j["fcShow"].as<int>(), 5, 600);
 
   // Rotation screens: each key alone sets / clears its bit
-  static const char* const ROT_KEYS[5] = { "rotClock", "rotForecast", "rotRadar", "rotPlane", "rotMotif" };
-  for (uint8_t i = 0; i < 5; i++) {
+  static const char* const ROT_KEYS[6] = { "rotClock", "rotForecast", "rotRadar", "rotPlane", "rotMotif", "rotSun" };
+  for (uint8_t i = 0; i < 6; i++) {
     if (j[ROT_KEYS[i]].is<bool>()) {
       if (j[ROT_KEYS[i]].as<bool>()) v.rotateMask |= (1 << i);
       else                           v.rotateMask &= ~(1 << i);
@@ -418,6 +425,9 @@ void fromJson(JsonObjectConst j, Values& v) {
   if (j["motifId"].is<int>())     v.motifId     = clampT(j["motifId"].as<int>(), 0, 999);
   if (j["motifCycle"].is<bool>()) v.motifCycle  = j["motifCycle"];
   if (j["motifCycleS"].is<int>()) v.motifCycleS = clampT(j["motifCycleS"].as<int>(), 10, 3600);
+  if (j["sunCurve"].is<bool>())     v.sunCurve     = j["sunCurve"];
+  if (j["sunHorizon"].is<bool>())   v.sunHorizon   = j["sunHorizon"];
+  if (j["sunBackground"].is<bool>()) v.sunBackground = j["sunBackground"];
 }
 
 }  // namespace Settings

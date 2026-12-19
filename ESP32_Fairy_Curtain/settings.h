@@ -56,7 +56,7 @@ namespace Settings {
     uint16_t forecastShowS;       // forecast shown this long
     // Screens
     uint8_t  screenMode;          // Station::Mode, remembered over restarts
-    uint8_t  rotateMask;          // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif
+    uint8_t  rotateMask;          // bit 0 clock, 1 forecast, 2 radar, 3 aircraft, 4 motif, 5 sun
     uint16_t rotateS;
     bool     rotateRadarDry;
     uint8_t  autoPlane;           // auto mode: 0 at once, 1 now and then, 2 never
@@ -82,6 +82,9 @@ namespace Settings {
     bool     motifCycle;          // go through all motifs in turn
     uint16_t motifCycleS;         // seconds per motif when cycling
     bool     planeTrail;          // one-pixel trail behind aircraft
+    bool     sunCurve;             // show the Sun trajectory
+    bool     sunHorizon;           // show the horizon line
+    bool     sunBackground;        // show blue bottom rows
   };
 
   /// Load from flash (defaults when empty or from another layout).

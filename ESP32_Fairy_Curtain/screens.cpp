@@ -5,6 +5,7 @@
 #include "screens.h"
 #include "radar_map.h"
 #include "radar_palette.h"
+#include "sun.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -282,6 +283,50 @@ void radar(Frame& f, const uint8_t* grid, const Settings::Values& cfg) {
       f.set(x, y, Draw::fromRgb(rgb[0], rgb[1], rgb[2]));
     }
   f.set(CURTAIN_W / 2, CURTAIN_H / 2, PX_WHITE);    // home
+}
+
+void sun(Frame& f, const struct tm* local, const Settings::Values& cfg) {
+  f.clear();
+
+  if (cfg.sunBackground)
+    for (int y = CURTAIN_H - 3; y < CURTAIN_H; y++)
+      for (int x = 0; x < CURTAIN_W; x++) f.set(x, y, PX_BLUE);
+
+  if (cfg.sunHorizon)
+    for (int x = 0; x < CURTAIN_W; x++) f.set(x, 16, PX_CYAN);
+
+  if (cfg.sunCurve) {
+    for (int x = 1; x <= CURTAIN_W - 2; x++) {
+      const float p = (float)(x - 1) / (float)(CURTAIN_W - 3);
+      const int y = 16 - (int)lroundf(sinf(p * (float)M_PI) * 12.0f);
+      f.set(x, y, PX_YELLOW);
+    }
+  }
+
+  if (!local) return;
+
+  time_t now_t = time(nullptr);
+  struct tm utc;
+  gmtime_r(&now_t, &utc);
+  int offset = (local->tm_hour * 60 + local->tm_min) -
+               (utc.tm_hour * 60 + utc.tm_min);
+  if (local->tm_yday != utc.tm_yday)
+    offset += (local->tm_yday > utc.tm_yday || local->tm_yday == 0) ? 1440 : -1440;
+  if (offset > 900) offset -= 1440;
+  if (offset < -900) offset += 1440;
+
+  int rise, set;
+  if (!Sun::times(local->tm_year + 1900, local->tm_mon + 1, local->tm_mday,
+                   cfg.homeLat, cfg.homeLon, offset, &rise, &set))
+    return;
+
+  const int now = local->tm_hour * 60 + local->tm_min;
+  if (now < rise || now > set) return;
+
+  const float p = (set > rise) ? (float)(now - rise) / (float)(set - rise) : 0.5f;
+  const int cx = 1 + (int)lroundf(p * (CURTAIN_W - 3));
+  const int cy = 16 - (int)lroundf(sinf(p * (float)M_PI) * 12.0f);
+  sun(f, (float)cx, (float)cy, 1.8f, true);
 }
 
 void setupAp(Frame& f) {
